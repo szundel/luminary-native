@@ -48,3 +48,24 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+## Supabase authentication
+
+This project includes a minimal Supabase integration. To enable it:
+
+1. Create a Supabase project at https://app.supabase.com and copy your project's URL and anon public key.
+
+2. Create a `.env` file (or set environment variables in your Expo config) using the values from Supabase. See `.env.example` for the variable names:
+
+```
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_ANON_KEY=public-anon-key
+```
+
+3. Run the app as usual with `npm start` / `npx expo start`.
+
+4. Visit the `/signin` route (file `app/signin.tsx`) in the app to test sending a magic link email or signing out.
+
+Notes:
+- Expo may require additional configuration to inject environment variables into the native app. For development, you can use a `.env` loader or set them in `app.json`/`app.config.js` per Expo docs.
+- This integration uses Supabase's magic link email flow via `supabase.auth.signInWithOtp`.
